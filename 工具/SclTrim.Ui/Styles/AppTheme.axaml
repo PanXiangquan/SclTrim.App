@@ -1,0 +1,313 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- 全局：工业工具浅色基底 -->
+  <Style Selector="Window">
+    <Setter Property="Background" Value="#F1F5F9" />
+    <Setter Property="FontFamily" Value="Segoe UI, Microsoft YaHei UI, sans-serif" />
+    <Setter Property="FontSize" Value="13" />
+  </Style>
+
+  <!-- 主按钮（打开文件等） -->
+  <Style Selector="Button.primary">
+    <Setter Property="Background" Value="#0F766E" />
+    <Setter Property="Foreground" Value="White" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Padding" Value="16,9" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="Button.primary:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="#0D9488" />
+  </Style>
+  <Style Selector="Button.primary:pressed /template/ ContentPresenter">
+    <Setter Property="Background" Value="#115E59" />
+  </Style>
+  <Style Selector="Button.primary:disabled /template/ ContentPresenter">
+    <Setter Property="Background" Value="#94A3B8" />
+    <Setter Property="Opacity" Value="0.7" />
+  </Style>
+
+  <!-- 次要按钮 -->
+  <Style Selector="Button.secondary">
+    <Setter Property="Background" Value="#FFFFFF" />
+    <Setter Property="Foreground" Value="#0F172A" />
+    <Setter Property="BorderBrush" Value="#CBD5E1" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Padding" Value="12,7" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="Button.secondary:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="#F8FAFC" />
+    <Setter Property="BorderBrush" Value="#0F766E" />
+  </Style>
+
+  <!-- 强调操作按钮 -->
+  <Style Selector="Button.accent">
+    <Setter Property="Background" Value="#0F766E" />
+    <Setter Property="Foreground" Value="White" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Padding" Value="12,7" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="Button.accent:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="#0D9488" />
+  </Style>
+
+  <!-- 一级工作区 Tab：分段导航条 -->
+  <Style Selector="TabControl.workspace">
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <Style Selector="TabControl.workspace > TabItem">
+    <Setter Property="FontSize" Value="13.5" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Padding" Value="18,10" />
+    <Setter Property="Margin" Value="0,0,6,0" />
+    <Setter Property="MinWidth" Value="88" />
+    <Setter Property="Background" Value="#E2E8F0" />
+    <Setter Property="Foreground" Value="#475569" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="8" />
+  </Style>
+  <Style Selector="TabControl.workspace > TabItem:pointerover">
+    <Setter Property="Background" Value="#CBD5E1" />
+    <Setter Property="Foreground" Value="#0F172A" />
+  </Style>
+  <Style Selector="TabControl.workspace > TabItem:selected">
+    <Setter Property="Background" Value="#0F766E" />
+    <Setter Property="Foreground" Value="#FFFFFF" />
+  </Style>
+  <Style Selector="TabControl.workspace > TabItem:selected:pointerover">
+    <Setter Property="Background" Value="#0D9488" />
+    <Setter Property="Foreground" Value="#FFFFFF" />
+  </Style>
+
+  <!-- 功能区三个大类：强制同一行 -->
+  <Style Selector="Button.navchip">
+    <Setter Property="Background" Value="#F1F5F9" />
+    <Setter Property="Foreground" Value="#334155" />
+    <Setter Property="BorderBrush" Value="#E2E8F0" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Padding" Value="4,8" />
+    <Setter Property="Margin" Value="2,0" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="Button.navchip:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="#CCFBF1" />
+    <Setter Property="Foreground" Value="#134E4A" />
+  </Style>
+  <Style Selector="Button.navchip.selected">
+    <Setter Property="Background" Value="#0F766E" />
+    <Setter Property="Foreground" Value="#FFFFFF" />
+    <Setter Property="BorderBrush" Value="#0F766E" />
+  </Style>
+  <Style Selector="Button.navchip.selected:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="#0D9488" />
+    <Setter Property="Foreground" Value="#FFFFFF" />
+  </Style>
+
+  <Style Selector="GridSplitter.hsplit">
+    <Setter Property="Background" Value="#CBD5E1" />
+    <Setter Property="MinWidth" Value="6" />
+    <Setter Property="Cursor" Value="SizeWestEast" />
+  </Style>
+  <Style Selector="GridSplitter.hsplit:pointerover">
+    <Setter Property="Background" Value="#0F766E" />
+  </Style>
+  <Style Selector="GridSplitter.vsplit">
+    <Setter Property="Background" Value="#CBD5E1" />
+    <Setter Property="MinHeight" Value="6" />
+    <Setter Property="Cursor" Value="SizeNorthSouth" />
+  </Style>
+  <Style Selector="GridSplitter.vsplit:pointerover">
+    <Setter Property="Background" Value="#0F766E" />
+  </Style>
+
+  <!-- 二级功能 Tab：底边高亮 -->
+  <Style Selector="TabControl.subnav">
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <Style Selector="TabControl.subnav > TabItem">
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="Padding" Value="14,10" />
+    <Setter Property="Margin" Value="0,0,2,0" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="#64748B" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0,0,0,2" />
+    <Setter Property="CornerRadius" Value="0" />
+  </Style>
+  <Style Selector="TabControl.subnav > TabItem:pointerover">
+    <Setter Property="Foreground" Value="#0F766E" />
+    <Setter Property="Background" Value="#F0FDFA" />
+  </Style>
+  <Style Selector="TabControl.subnav > TabItem:selected">
+    <Setter Property="Foreground" Value="#0F766E" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="BorderBrush" Value="#0F766E" />
+    <Setter Property="Background" Value="#F0FDFA" />
+  </Style>
+
+  <!-- 内容卡片 -->
+  <Style Selector="Border.card">
+    <Setter Property="Background" Value="#FFFFFF" />
+    <Setter Property="BorderBrush" Value="#E2E8F0" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="BoxShadow" Value="0 1 2 0 #0F172A14" />
+  </Style>
+
+  <!-- 树 / 列表选中统一青绿 -->
+  <Style Selector="TreeView">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Padding" Value="4" />
+  </Style>
+  <Style Selector="TreeViewItem:selected /template/ Border#PART_LayoutRoot">
+    <Setter Property="Background" Value="#CCFBF1" />
+  </Style>
+  <Style Selector="TreeViewItem:selected /template/ ContentPresenter">
+    <Setter Property="Foreground" Value="#134E4A" />
+  </Style>
+
+  <!-- DataGrid 更干净 -->
+  <Style Selector="DataGrid">
+    <Setter Property="BorderBrush" Value="#E2E8F0" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="GridLinesVisibility" Value="Horizontal" />
+    <Setter Property="HorizontalGridLinesBrush" Value="#F1F5F9" />
+    <Setter Property="RowBackground" Value="#FFFFFF" />
+  </Style>
+
+  <!-- 文本框 -->
+  <Style Selector="TextBox">
+    <Setter Property="BorderBrush" Value="#CBD5E1" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Padding" Value="8,6" />
+  </Style>
+  <Style Selector="TextBox:focus">
+    <Setter Property="BorderBrush" Value="#0F766E" />
+  </Style>
+
+  <!-- 日志控制台：各状态下底色固定，避免悬停/焦点变成白色 -->
+  <Style Selector="TextBox.log">
+    <Setter Property="Background" Value="#0F172A" />
+    <Setter Property="Foreground" Value="#A7F3D0" />
+    <Setter Property="BorderBrush" Value="#0F172A" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="CaretBrush" Value="#A7F3D0" />
+    <Setter Property="SelectionBrush" Value="#134E4A" />
+  </Style>
+  <Style Selector="TextBox.log:pointerover">
+    <Setter Property="Background" Value="#0F172A" />
+    <Setter Property="Foreground" Value="#A7F3D0" />
+    <Setter Property="BorderBrush" Value="#0F172A" />
+  </Style>
+  <Style Selector="TextBox.log:focus">
+    <Setter Property="Background" Value="#0F172A" />
+    <Setter Property="Foreground" Value="#A7F3D0" />
+    <Setter Property="BorderBrush" Value="#0F172A" />
+  </Style>
+  <Style Selector="TextBox.log:focus-within">
+    <Setter Property="Background" Value="#0F172A" />
+    <Setter Property="Foreground" Value="#A7F3D0" />
+    <Setter Property="BorderBrush" Value="#0F172A" />
+  </Style>
+  <Style Selector="TextBox.log:disabled">
+    <Setter Property="Background" Value="#0F172A" />
+    <Setter Property="Foreground" Value="#A7F3D0" />
+  </Style>
+  <Style Selector="TextBox.log /template/ Border#PART_BorderElement">
+    <Setter Property="Background" Value="#0F172A" />
+    <Setter Property="BorderBrush" Value="#0F172A" />
+  </Style>
+  <Style Selector="TextBox.log:pointerover /template/ Border#PART_BorderElement">
+    <Setter Property="Background" Value="#0F172A" />
+    <Setter Property="BorderBrush" Value="#0F172A" />
+  </Style>
+  <Style Selector="TextBox.log:focus /template/ Border#PART_BorderElement">
+    <Setter Property="Background" Value="#0F172A" />
+    <Setter Property="BorderBrush" Value="#0F172A" />
+  </Style>
+  <Style Selector="TextBox.log:focus-within /template/ Border#PART_BorderElement">
+    <Setter Property="Background" Value="#0F172A" />
+    <Setter Property="BorderBrush" Value="#0F172A" />
+  </Style>
+
+  <!-- CheckBox 略加强 -->
+  <Style Selector="CheckBox">
+    <Setter Property="Foreground" Value="#334155" />
+  </Style>
+
+  <!-- 顶栏分类 Tab（深色底） -->
+  <Style Selector="TabControl.menubar">
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <Style Selector="TabControl.menubar > TabItem">
+    <Setter Property="FontSize" Value="12.5" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Padding" Value="14,6" />
+    <Setter Property="Margin" Value="0,0,6,0" />
+    <Setter Property="Background" Value="#334155" />
+    <Setter Property="Foreground" Value="#CBD5E1" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="6" />
+  </Style>
+  <Style Selector="TabControl.menubar > TabItem:pointerover">
+    <Setter Property="Background" Value="#475569" />
+    <Setter Property="Foreground" Value="#F8FAFC" />
+  </Style>
+  <Style Selector="TabControl.menubar > TabItem:selected">
+    <Setter Property="Background" Value="#0F766E" />
+    <Setter Property="Foreground" Value="#FFFFFF" />
+  </Style>
+  <Style Selector="TabControl.menubar > TabItem:selected:pointerover">
+    <Setter Property="Background" Value="#0D9488" />
+    <Setter Property="Foreground" Value="#FFFFFF" />
+  </Style>
+
+  <!-- 顶栏工具按钮（仿 OpenSCD app bar） -->
+  <Style Selector="Button.toolbar">
+    <Setter Property="Background" Value="#334155" />
+    <Setter Property="Foreground" Value="#E2E8F0" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="5" />
+    <Setter Property="Padding" Value="10,5" />
+    <Setter Property="Margin" Value="0,0,4,4" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="Button.toolbar:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="#0F766E" />
+    <Setter Property="Foreground" Value="#FFFFFF" />
+  </Style>
+  <Style Selector="Button.toolbar:disabled /template/ ContentPresenter">
+    <Setter Property="Background" Value="#475569" />
+    <Setter Property="Foreground" Value="#E2E8F0" />
+    <Setter Property="Opacity" Value="0.85" />
+  </Style>
+  <Style Selector="TabControl.menubar ComboBox">
+    <Setter Property="Foreground" Value="#F8FAFC" />
+    <Setter Property="Background" Value="#334155" />
+    <Setter Property="BorderBrush" Value="#64748B" />
+  </Style>
+
+  <!-- 左侧插件导航 / 元素列表选中态 -->
+  <Style Selector="ListBoxItem:selected">
+    <Setter Property="Background" Value="#CCFBF1" />
+  </Style>
+  <Style Selector="ListBoxItem:selected /template/ ContentPresenter">
+    <Setter Property="Background" Value="#CCFBF1" />
+  </Style>
+</Styles>

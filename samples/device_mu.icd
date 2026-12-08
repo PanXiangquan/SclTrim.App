@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SCL xmlns="http://www.iec.ch/61850/2003/SCL" version="2007" revision="B">
+  <Header id="MU_ICD" version="1" revision="0" toolID="vendor" nameStructure="IEDName" />
+  <Communication>
+    <SubNetwork name="ProcessBus" type="8-MMS">
+      <ConnectedAP iedName="MU1" apName="AP1">
+        <Address>
+          <P type="IP">192.168.1.30</P>
+        </Address>
+        <SMV ldInst="MU" cbName="smvcb1">
+          <Address>
+            <P type="MAC-Address">01-0C-CD-04-00-01</P>
+            <P type="APPID">4001</P>
+          </Address>
+        </SMV>
+      </ConnectedAP>
+    </SubNetwork>
+  </Communication>
+  <IED name="MU1" desc="Merging Unit" type="MU" manufacturer="Demo" configVersion="1.0">
+    <AccessPoint name="AP1">
+      <Server>
+        <LDevice inst="MU">
+          <LN0 lnClass="LLN0" inst="" lnType="LLN0_MU">
+            <DataSet name="dsSV">
+              <FCDA ldInst="MU" lnClass="TCTR" lnInst="1" doName="AmpSv" fc="MX" />
+            </DataSet>
+            <SampledValueControl name="smvcb1" datSet="dsSV" confRev="1" smvID="MU1_SV" />
+          </LN0>
+          <LN lnClass="TCTR" inst="1" lnType="TCTR_MU" />
+        </LDevice>
+      </Server>
+    </AccessPoint>
+  </IED>
+  <DataTypeTemplates>
+    <LNodeType id="LLN0_MU" lnClass="LLN0">
+      <DO name="Mod" type="ENC_Mod" />
+    </LNodeType>
+    <LNodeType id="TCTR_MU" lnClass="TCTR">
+      <DO name="AmpSv" type="SAV_Amp" />
+    </LNodeType>
+    <DOType id="ENC_Mod" cdc="ENC">
+      <DA name="stVal" bType="Enum" type="Mod" fc="ST" />
+    </DOType>
+    <DOType id="SAV_Amp" cdc="SAV">
+      <DA name="instMag" bType="Struct" type="AnalogueValue" fc="MX" />
+    </DOType>
+    <DAType id="AnalogueValue">
+      <BDA name="i" bType="INT32" />
+    </DAType>
+    <EnumType id="Mod">
+      <EnumVal ord="1">on</EnumVal>
+    </EnumType>
+  </DataTypeTemplates>
+</SCL>

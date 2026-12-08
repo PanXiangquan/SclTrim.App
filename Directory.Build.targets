@@ -1,0 +1,32 @@
+<Project>
+  <!-- 把官方 XSD / RiseClipse JAR / 便携 JDK 拷到输出目录，供运行时与测试发现 -->
+  <Target Name="CopySclToolsToOutput" AfterTargets="Build"
+          Condition="Exists('$(MSBuildThisFileDirectory)tools')">
+    <ItemGroup>
+      <_SclXsd Include="$(MSBuildThisFileDirectory)tools\xsd\SCL2007B4\**\*.*"
+               Condition="Exists('$(MSBuildThisFileDirectory)tools\xsd\SCL2007B4')" />
+      <_RiseJar Include="$(MSBuildThisFileDirectory)tools\riseclipse\*.jar"
+                Condition="Exists('$(MSBuildThisFileDirectory)tools\riseclipse')" />
+      <_PortableJdk Include="$(MSBuildThisFileDirectory)tools\jdk21\**\*.*"
+                    Condition="Exists('$(MSBuildThisFileDirectory)tools\jdk21\bin\java.exe')" />
+      <_PortableJdk17 Include="$(MSBuildThisFileDirectory)tools\jdk17\**\*.*"
+                      Condition="Exists('$(MSBuildThisFileDirectory)tools\jdk17\bin\java.exe')" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_SclXsd)"
+          DestinationFiles="@(_SclXsd->'$(OutputPath)tools\xsd\SCL2007B4\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true"
+          Condition="'@(_SclXsd)' != ''" />
+    <Copy SourceFiles="@(_RiseJar)"
+          DestinationFolder="$(OutputPath)tools\riseclipse"
+          SkipUnchangedFiles="true"
+          Condition="'@(_RiseJar)' != ''" />
+    <Copy SourceFiles="@(_PortableJdk)"
+          DestinationFiles="@(_PortableJdk->'$(OutputPath)tools\jdk21\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true"
+          Condition="'@(_PortableJdk)' != ''" />
+    <Copy SourceFiles="@(_PortableJdk17)"
+          DestinationFiles="@(_PortableJdk17->'$(OutputPath)tools\jdk17\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true"
+          Condition="'@(_PortableJdk17)' != ''" />
+  </Target>
+</Project>

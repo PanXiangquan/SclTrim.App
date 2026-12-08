@@ -1,0 +1,52 @@
+## 编译输出（解决方案根目录的 Debug/Release 以及各项目 bin/obj）
+[Dd]ebug/
+[Rr]elease/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+publish/
+
+## Visual Studio
+.vs/
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+## 测试与临时输出
+TestResults/
+*.coverage
+*.coveragexml
+*.trx
+_agent_out*/
+
+## 本地保留的私有库和测试，不进入公共仓库
+核心/
+协议栈/
+测试/
+
+## NuGet
+*.nupkg
+*.snupkg
+packages/scltrim/*.nupkg
+**/project.assets.json
+**/project.nuget.cache
+**/*.nuget.g.props
+**/*.nuget.g.targets
+**/*.nuget.dgspec.json
+
+## 便携 JDK、下载包和第三方二进制（留在本机，不进仓库）
+tools/jdk17/
+tools/jdk21/
+tools/jdk21.zip
+tools/jdk21_extract/
+tools/riseclipse/*.jar
+tools/xsd/extracted/
+tools/xsd/*.zip
+
+## 系统杂项
+Thumbs.db
+Desktop.ini
+.DS_Store

@@ -1,0 +1,151 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SclTrim.Ui.ViewModels"
+             x:Class="SclTrim.Ui.Views.Parts.InspectPane"
+             x:DataType="vm:MainViewModel">
+  <TabControl Classes="subnav">
+    <TabItem Header="浏览">
+      <Border Background="#F8FAFC" CornerRadius="6" Margin="0,4,0,0" Padding="8">
+        <TreeView ItemsSource="{Binding TreeRoots}">
+          <TreeView.ItemTemplate>
+            <TreeDataTemplate ItemsSource="{Binding Children}" DataType="vm:TreeNodeViewModel">
+              <TextBlock Text="{Binding Display}" />
+            </TreeDataTemplate>
+          </TreeView.ItemTemplate>
+        </TreeView>
+      </Border>
+    </TabItem>
+
+    <TabItem Header="清单" IsVisible="{Binding Caps.CanInventory}">
+      <TabControl Classes="subnav" Margin="0,4,0,0">
+        <TabItem Header="通信">
+          <DockPanel Margin="0,8,0,0">
+            <Button DockPanel.Dock="Top" Classes="secondary" Content="导出 CSV…" Command="{Binding ExportCommCsvCommand}"
+                    HorizontalAlignment="Left" Margin="0,0,0,8" />
+            <DataGrid ItemsSource="{Binding CommRows}" AutoGenerateColumns="False" IsReadOnly="True"
+                      CanUserResizeColumns="True" GridLinesVisibility="Horizontal">
+              <DataGrid.Columns>
+                <DataGridTextColumn Header="子网" Binding="{Binding SubNetwork}" Width="100" />
+                <DataGridTextColumn Header="IED" Binding="{Binding IedName}" Width="80" />
+                <DataGridTextColumn Header="AP" Binding="{Binding ApName}" Width="60" />
+                <DataGridTextColumn Header="类型" Binding="{Binding Kind}" Width="70" />
+                <DataGridTextColumn Header="CB" Binding="{Binding CbName}" Width="100" />
+                <DataGridTextColumn Header="IP" Binding="{Binding Ip}" Width="110" />
+                <DataGridTextColumn Header="MAC" Binding="{Binding Mac}" Width="140" />
+                <DataGridTextColumn Header="APPID" Binding="{Binding AppId}" Width="80" />
+              </DataGrid.Columns>
+            </DataGrid>
+          </DockPanel>
+        </TabItem>
+        <TabItem Header="控制块">
+          <DockPanel>
+            <Button DockPanel.Dock="Top" Content="导出 CSV…" Command="{Binding ExportControlCsvCommand}"
+                    HorizontalAlignment="Left" Padding="10,6" Margin="0,0,0,8" />
+            <DataGrid ItemsSource="{Binding ControlBlocks}" AutoGenerateColumns="False" IsReadOnly="True"
+                      CanUserResizeColumns="True" GridLinesVisibility="Horizontal">
+              <DataGrid.Columns>
+                <DataGridTextColumn Header="IED" Binding="{Binding IedName}" Width="80" />
+                <DataGridTextColumn Header="LD" Binding="{Binding LdInst}" Width="70" />
+                <DataGridTextColumn Header="类型" Binding="{Binding Kind}" Width="70" />
+                <DataGridTextColumn Header="名称" Binding="{Binding Name}" Width="120" />
+                <DataGridTextColumn Header="数据集" Binding="{Binding DatSet}" Width="100" />
+                <DataGridTextColumn Header="confRev" Binding="{Binding ConfRev}" Width="70" />
+                <DataGridTextColumn Header="ID" Binding="{Binding AppIdOrSmvId}" Width="120" />
+                <DataGridTextColumn Header="FCDA" Binding="{Binding FcdaCount}" Width="60" />
+              </DataGrid.Columns>
+            </DataGrid>
+          </DockPanel>
+        </TabItem>
+        <TabItem Header="History">
+          <DataGrid ItemsSource="{Binding HistoryItems}" AutoGenerateColumns="False" IsReadOnly="True"
+                    CanUserResizeColumns="True" GridLinesVisibility="Horizontal">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="版本" Binding="{Binding Version}" Width="60" />
+              <DataGridTextColumn Header="修订" Binding="{Binding Revision}" Width="60" />
+              <DataGridTextColumn Header="时间" Binding="{Binding When}" Width="160" />
+              <DataGridTextColumn Header="人员" Binding="{Binding Who}" Width="100" />
+              <DataGridTextColumn Header="内容" Binding="{Binding What}" Width="*" />
+              <DataGridTextColumn Header="原因" Binding="{Binding Why}" Width="160" />
+            </DataGrid.Columns>
+          </DataGrid>
+        </TabItem>
+      </TabControl>
+    </TabItem>
+
+    <TabItem Header="虚端子" IsVisible="{Binding Caps.CanExtRef}">
+      <DockPanel Margin="8">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8" Margin="0,0,0,8">
+          <Button Content="刷新" Command="{Binding ReloadExtRefsCommand}" Padding="10,6" />
+          <Button Content="导出 CSV…" Command="{Binding ExportExtRefsCommand}" Padding="10,6" />
+        </StackPanel>
+        <DataGrid ItemsSource="{Binding ExtRefs}" AutoGenerateColumns="False" IsReadOnly="True"
+                  CanUserResizeColumns="True" GridLinesVisibility="Horizontal">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="消费 IED" Binding="{Binding ConsumerIed}" Width="90" />
+            <DataGridTextColumn Header="消费路径" Binding="{Binding ConsumerPath}" Width="140" />
+            <DataGridTextColumn Header="发布 IED" Binding="{Binding ProviderIed}" Width="90" />
+            <DataGridTextColumn Header="发布路径" Binding="{Binding ProviderPath}" Width="*" />
+            <DataGridTextColumn Header="控制块" Binding="{Binding SrcCbName}" Width="100" />
+            <DataGridTextColumn Header="服务" Binding="{Binding ServiceType}" Width="80" />
+          </DataGrid.Columns>
+        </DataGrid>
+      </DockPanel>
+    </TabItem>
+
+    <TabItem Header="校验" IsVisible="{Binding Caps.CanValidate}">
+      <DockPanel Margin="8">
+        <StackPanel DockPanel.Dock="Top" Spacing="8" Margin="0,0,0,8">
+          <TextBlock Text="{Binding InteropGateSummary}" TextWrapping="Wrap" Foreground="#0F766E" FontWeight="SemiBold" />
+          <TextBlock Text="外来 ICD/SCD：先过互操作门槛（语义+XSD，RiseClipse 可选），再合并/裁剪。语义错误不能强制放行。"
+                     TextWrapping="Wrap" FontSize="11" Foreground="#64748B" />
+          <WrapPanel Orientation="Horizontal">
+            <Button Classes="accent" Content="互操作校验" Command="{Binding ValidateCommand}" Margin="0,0,8,6" />
+            <Button Classes="secondary" Content="仅 XSD" Command="{Binding ValidateSchemaCommand}" Margin="0,0,8,6" />
+            <Button Classes="secondary" Content="仅深度语义" Command="{Binding ValidateDeepCommand}" Margin="0,0,8,6" />
+            <Button Classes="secondary" Content="仅 RiseClipse" Command="{Binding ValidateRiseClipseCommand}" Margin="0,0,8,6" />
+            <Button Classes="secondary" Content="导出报告…" Command="{Binding ExportInteropReportCommand}" Margin="0,0,8,6" />
+          </WrapPanel>
+          <StackPanel Orientation="Horizontal" Spacing="16">
+            <CheckBox Content="门槛含 RiseClipse" IsChecked="{Binding IncludeRiseClipseOnGate}" />
+            <CheckBox Content="强制工程操作（仅放行 XSD/RiseClipse）"
+                      IsChecked="{Binding ForceEngineeringDespiteSchema}" />
+          </StackPanel>
+        </StackPanel>
+        <DataGrid ItemsSource="{Binding Findings}" AutoGenerateColumns="False" IsReadOnly="True"
+                  CanUserResizeColumns="True" GridLinesVisibility="Horizontal">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="级别" Binding="{Binding Severity}" Width="80" />
+            <DataGridTextColumn Header="代码" Binding="{Binding Code}" Width="120" />
+            <DataGridTextColumn Header="说明" Binding="{Binding Message}" Width="*" />
+            <DataGridTextColumn Header="位置" Binding="{Binding Location}" Width="180" />
+          </DataGrid.Columns>
+        </DataGrid>
+      </DockPanel>
+    </TabItem>
+
+    <TabItem Header="比对" IsVisible="{Binding Caps.CanDiff}">
+      <DockPanel Margin="8">
+        <StackPanel DockPanel.Dock="Top" Spacing="8">
+          <TextBlock Text="当前文件为左侧；选择右侧文件做语义比对。" TextWrapping="Wrap" />
+          <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+            <TextBlock Text="右侧：" VerticalAlignment="Center" />
+            <TextBox Grid.Column="1" Text="{Binding DiffRightPath}" Margin="8,0" />
+            <Button Grid.Column="2" Classes="secondary" Content="选择…" Command="{Binding PickDiffRightCommand}" Margin="0,0,8,0" />
+            <Button Grid.Column="3" Classes="accent" Content="开始比对" Command="{Binding CompareCommand}" IsEnabled="{Binding !IsBusy}" />
+          </Grid>
+        </StackPanel>
+        <DataGrid ItemsSource="{Binding DiffEntries}" AutoGenerateColumns="False" IsReadOnly="True"
+                  CanUserResizeColumns="True" GridLinesVisibility="Horizontal" Margin="0,10,0,0">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="变更" Binding="{Binding Kind}" Width="80" />
+            <DataGridTextColumn Header="类别" Binding="{Binding Category}" Width="110" />
+            <DataGridTextColumn Header="路径" Binding="{Binding Path}" Width="220" />
+            <DataGridTextColumn Header="说明" Binding="{Binding Message}" Width="*" />
+            <DataGridTextColumn Header="前" Binding="{Binding Before}" Width="140" />
+            <DataGridTextColumn Header="后" Binding="{Binding After}" Width="140" />
+          </DataGrid.Columns>
+        </DataGrid>
+      </DockPanel>
+    </TabItem>
+  </TabControl>
+</UserControl>

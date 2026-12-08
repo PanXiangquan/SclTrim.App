@@ -1,0 +1,229 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SclTrim.Ui.ViewModels"
+             xmlns:parts="using:SclTrim.Ui.Views.Parts"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignWidth="1280"
+             d:DesignHeight="860"
+             x:Class="SclTrim.Ui.Views.MainView"
+             x:DataType="vm:MainViewModel"
+             Background="#F1F5F9">
+
+  <DockPanel>
+    <!-- ── 顶部工具栏：仿 OpenSCD 的 app bar / 菜单插件区 ── -->
+    <Border DockPanel.Dock="Top" Background="#1E293B" Padding="14,10">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Spacing="8">
+          <StackPanel Orientation="Horizontal" Spacing="10">
+            <TextBlock Text="SCL Configurator" FontSize="17" FontWeight="Bold"
+                       Foreground="#F8FAFC" VerticalAlignment="Center" />
+            <Border Background="#0F766E" CornerRadius="4" Padding="8,3"
+                    IsVisible="{Binding Caps.HasDocument}" VerticalAlignment="Center">
+              <TextBlock Text="{Binding Caps.KindLabel}" Foreground="White" FontSize="11" FontWeight="SemiBold" />
+            </Border>
+            <TextBlock Text="{Binding Caps.AllowedSummary}" Foreground="#E2E8F0" FontSize="12"
+                       VerticalAlignment="Center" TextWrapping="Wrap" MaxWidth="520" />
+          </StackPanel>
+
+          <TabControl Classes="menubar">
+            <TabItem Header="文件" ToolTip.Tip="新建、打开、保存 SCL。保存/撤销须先打开文件。">
+              <WrapPanel Margin="0,8,0,0">
+                <Button Content="新建" Command="{Binding NewProjectCommand}" Classes="toolbar"
+                        ToolTip.Tip="按右侧类型新建空工程（ICD/SCD/CID/IID/SSD）。" />
+                <ComboBox ItemsSource="{Binding NewProjectKinds}" SelectedItem="{Binding NewProjectKind, Mode=TwoWay}"
+                          Width="88" FontSize="12" Margin="4,0,8,4" VerticalAlignment="Center"
+                          ToolTip.Tip="新建时的 SCL 文件类型。" />
+                <Button Content="打开" Command="{Binding OpenCommand}" Classes="toolbar"
+                        ToolTip.Tip="打开厂家 ICD/SCD/IID/CID/SSD。打开后左侧「编辑器」才会列出插件。" />
+                <Button Content="保存" Command="{Binding SaveCommand}" Classes="toolbar"
+                        IsEnabled="{Binding Caps.CanSave}"
+                        ToolTip.Tip="{Binding Caps.HintSave}" ToolTip.ShowOnDisabled="True" />
+                <Button Content="另存为" Command="{Binding SaveAsCommand}" Classes="toolbar"
+                        IsEnabled="{Binding Caps.CanSave}"
+                        ToolTip.Tip="{Binding Caps.HintSaveAs}" ToolTip.ShowOnDisabled="True" />
+                <Button Content="撤销" Command="{Binding UndoCommand}" Classes="toolbar"
+                        IsEnabled="{Binding Caps.CanSave}"
+                        ToolTip.Tip="{Binding Caps.HintUndo}" ToolTip.ShowOnDisabled="True" />
+                <Button Content="重做" Command="{Binding RedoCommand}" Classes="toolbar"
+                        IsEnabled="{Binding Caps.CanSave}"
+                        ToolTip.Tip="{Binding Caps.HintUndo}" ToolTip.ShowOnDisabled="True" />
+                <Button Content="帮助" Command="{Binding HelpCommand}" Classes="toolbar"
+                        ToolTip.Tip="把操作说明写到下方运行日志。" />
+              </WrapPanel>
+            </TabItem>
+            <TabItem Header="工程" ToolTip.Tip="ICD 合并进 SCD、互操作校验。无文件时也可先添加 ICD。">
+              <WrapPanel Margin="0,8,0,0">
+                <Button Content="导入 IED" Command="{Binding AddMergeSourcesCommand}" Classes="toolbar"
+                        ToolTip.Tip="{Binding Caps.HintImportIed}" />
+                <Button Content="合并" Command="{Binding MergeCommand}" Classes="toolbar"
+                        IsEnabled="{Binding CanRunEngineering}"
+                        ToolTip.Tip="{Binding HintMergeCommand}" ToolTip.ShowOnDisabled="True" />
+                <Button Content="互操作校验" Command="{Binding ValidateCommand}" Classes="toolbar"
+                        IsEnabled="{Binding Caps.CanValidate}"
+                        ToolTip.Tip="{Binding Caps.HintValidate}" ToolTip.ShowOnDisabled="True" />
+                <Button Content="导出门槛报告" Command="{Binding ExportInteropReportCommand}" Classes="toolbar"
+                        IsEnabled="{Binding Caps.CanValidate}"
+                        ToolTip.Tip="{Binding Caps.HintValidate}" ToolTip.ShowOnDisabled="True" />
+              </WrapPanel>
+            </TabItem>
+            <TabItem Header="校验" ToolTip.Tip="DataTypeTemplates 一致性。须先打开含模板的 SCL。">
+              <WrapPanel Margin="0,8,0,0">
+                <Button Content="模板校验" Command="{Binding ValidateTemplatesProjectCommand}" Classes="toolbar"
+                        IsEnabled="{Binding Caps.CanEditTemplates}"
+                        ToolTip.Tip="{Binding Caps.HintTemplates}" ToolTip.ShowOnDisabled="True" />
+                <Button Content="清理" Command="{Binding CleanupProjectCommand}" Classes="toolbar"
+                        IsEnabled="{Binding Caps.CanEditTemplates}"
+                        ToolTip.Tip="{Binding Caps.HintTemplates}" ToolTip.ShowOnDisabled="True" />
+              </WrapPanel>
+            </TabItem>
+            <TabItem Header="订阅" ToolTip.Tip="GOOSE/SV 通信导出与订阅者同步。须打开 SCD/CID/IID。">
+              <WrapPanel Margin="0,8,0,0">
+                <Button Content="导出通信" Command="{Binding ExportCommunicationCommand}" Classes="toolbar"
+                        IsEnabled="{Binding Caps.CanExportCommunication}"
+                        ToolTip.Tip="{Binding Caps.HintExportCommunication}" ToolTip.ShowOnDisabled="True" />
+                <Button Content="同步订阅者" Command="{Binding SyncSubscriberInfoCommand}" Classes="toolbar"
+                        IsEnabled="{Binding Caps.CanSyncSubscribers}"
+                        ToolTip.Tip="{Binding Caps.HintSyncSubscribers}" ToolTip.ShowOnDisabled="True" />
+              </WrapPanel>
+            </TabItem>
+          </TabControl>
+        </StackPanel>
+
+        <StackPanel Grid.Column="1" Spacing="6" VerticalAlignment="Center" Margin="16,0,0,0" MinWidth="240" MaxWidth="340">
+          <Border Background="#422006" CornerRadius="6" Padding="10,8">
+            <TextBlock Text="{Binding InteropGateSummary}" Foreground="#FEF3C7" FontSize="12"
+                       TextWrapping="Wrap" />
+          </Border>
+          <TextBlock Text="{Binding EditorStateSummary}" Foreground="#5EEAD4" FontSize="12"
+                     HorizontalAlignment="Right" TextWrapping="Wrap" />
+          <TextBlock Text="{Binding DocumentInfo}" Foreground="#E2E8F0" FontSize="11"
+                     HorizontalAlignment="Right" TextAlignment="Right" TextWrapping="Wrap" />
+          <TextBlock Text="{Binding SourcePath}" Foreground="#CBD5E1" FontSize="11"
+                     HorizontalAlignment="Right" TextAlignment="Right" TextWrapping="Wrap" />
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <!-- ── 底部状态栏（固定） ── -->
+    <Border DockPanel.Dock="Bottom" Background="#E2E8F0" Padding="14,6">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <Ellipse Width="8" Height="8" Fill="#0F766E" Margin="0,0,8,0" VerticalAlignment="Center" />
+        <TextBlock Grid.Column="1" Text="{Binding StatusText}" Foreground="#334155" VerticalAlignment="Center" />
+        <TextBlock Grid.Column="2" Text="IEC 61850-6 · SCL 2007B4" Foreground="#64748B" FontSize="10"
+                   VerticalAlignment="Center" />
+      </Grid>
+    </Border>
+
+    <!-- ── 主体：功能区 | 工作区，中间可拖；下方日志可拖 ── -->
+    <Grid RowDefinitions="*,6,132" Margin="12,12,12,8">
+      <Grid Grid.Row="0" ColumnDefinitions="280,6,*">
+        <Border Classes="card" Padding="8" MinWidth="220">
+          <DockPanel>
+            <StackPanel DockPanel.Dock="Top" Margin="2,0,2,8">
+              <StackPanel Orientation="Horizontal" Spacing="8" Margin="2,0,2,8">
+                <Border Width="4" Height="14" Background="#0F766E" CornerRadius="2" VerticalAlignment="Center" />
+                <TextBlock Text="功能" FontWeight="SemiBold" Foreground="#0F172A" VerticalAlignment="Center" />
+              </StackPanel>
+              <UniformGrid Columns="3" Rows="1">
+                <Button Classes="navchip" Content="工作区"
+                        Command="{Binding SelectPluginGroupCommand}" CommandParameter="0"
+                        Classes.selected="{Binding NavWorkspace}"
+                        ToolTip.Tip="合并、裁剪、一次系统、在线 MMS。无文件时也能用。" />
+                <Button Classes="navchip" Content="编辑器"
+                        Command="{Binding SelectPluginGroupCommand}" CommandParameter="1"
+                        Classes.selected="{Binding NavEditor}"
+                        ToolTip.Tip="{Binding Caps.HintEditorTab}" />
+                <Button Classes="navchip" Content="订阅"
+                        Command="{Binding SelectPluginGroupCommand}" CommandParameter="2"
+                        Classes.selected="{Binding NavSubscribe}"
+                        ToolTip.Tip="{Binding Caps.HintSubscribeTab}" />
+              </UniformGrid>
+            </StackPanel>
+            <Border DockPanel.Dock="Bottom" Background="#F0FDFA" CornerRadius="6" Padding="8" Margin="2,8,2,0">
+              <TextBlock Text="拖中间竖条可加宽功能区；拖下方横条可加高日志。"
+                         Foreground="#0F766E" FontSize="11" TextWrapping="Wrap" />
+            </Border>
+            <Grid>
+              <Border IsVisible="{Binding ShowPluginLockHint}" Background="#FEF3C7" CornerRadius="6"
+                      Padding="10" Margin="2,4" VerticalAlignment="Top">
+                <TextBlock Text="{Binding PluginLockHint}" Foreground="#78350F" FontSize="12" TextWrapping="Wrap" />
+              </Border>
+              <ListBox ItemsSource="{Binding EditorPlugins}" SelectedItem="{Binding SelectedPlugin, Mode=TwoWay}"
+                       IsVisible="{Binding ShowPluginList}"
+                       Background="Transparent" BorderThickness="0">
+                <ListBox.ItemTemplate>
+                  <DataTemplate DataType="vm:EditorPluginViewModel" x:DataType="vm:EditorPluginViewModel">
+                    <StackPanel Margin="6,7" Spacing="2">
+                      <StackPanel Orientation="Horizontal" Spacing="7">
+                        <TextBlock Text="{Binding Glyph}" Foreground="#0F766E" FontSize="13" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" Foreground="#0F172A" FontSize="12.5" />
+                      </StackPanel>
+                      <TextBlock Text="{Binding Hint}" FontSize="10" Foreground="#64748B" TextWrapping="Wrap" />
+                    </StackPanel>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+            </Grid>
+          </DockPanel>
+        </Border>
+
+        <GridSplitter Grid.Column="1" Width="6" ResizeDirection="Columns" Classes="hsplit"
+                      ToolTip.Tip="左右拖动：加宽或收窄功能区" />
+
+        <Border Grid.Column="2" Classes="card" Padding="8" MinWidth="280">
+        <Grid>
+          <!-- 元素编辑器（IED / 一次设备 / 通信 / 模板 / 校验） -->
+          <Grid IsVisible="{Binding IsEditorVisible}">
+            <parts:EditorPane DataContext="{Binding Editor}" />
+          </Grid>
+
+          <!-- GOOSE/SV 订阅矩阵 -->
+          <Grid IsVisible="{Binding IsBindingVisible}">
+            <parts:BindingMatrixPane DataContext="{Binding Binding}" />
+          </Grid>
+
+          <!-- 工程流程：原有全部离线能力与在线能力 -->
+          <TabControl Classes="workspace" IsVisible="{Binding IsWorkflowVisible}"
+                      SelectedIndex="{Binding WorkspaceTabIndex}">
+            <TabItem Header="查阅" IsVisible="{Binding Caps.ShowInspect}">
+              <parts:InspectPane Margin="0,6,0,0" />
+            </TabItem>
+            <TabItem Header="装置工程" IsVisible="{Binding Caps.ShowEngineering}">
+              <parts:EngineeringPane Margin="0,6,0,0" />
+            </TabItem>
+            <TabItem Header="一次 / 交换" IsVisible="{Binding Caps.ShowPrimary}">
+              <parts:PrimaryPane Margin="0,6,0,0" />
+            </TabItem>
+            <TabItem Header="在线" IsVisible="{Binding HasOnline}">
+              <parts:OnlinePane Margin="0,6,0,0" DataContext="{Binding Online}" />
+            </TabItem>
+          </TabControl>
+
+          <!-- 在线 MMS 独立页 -->
+          <Grid IsVisible="{Binding IsOnlineVisible}">
+            <parts:OnlinePane DataContext="{Binding Online}" Margin="0,6,0,0" />
+          </Grid>
+        </Grid>
+        </Border>
+      </Grid>
+
+      <GridSplitter Grid.Row="1" Height="6" ResizeDirection="Rows" HorizontalAlignment="Stretch" Classes="vsplit"
+                    ToolTip.Tip="上下拖动：加高或收矮运行日志" />
+
+      <Border Grid.Row="2" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="10"
+              Padding="12,8" MinHeight="72">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8" Margin="0,0,0,6">
+            <Border Width="4" Height="14" Background="#0F766E" CornerRadius="2" VerticalAlignment="Center" />
+            <TextBlock Text="运行日志" FontWeight="SemiBold" Foreground="#0F172A" VerticalAlignment="Center" />
+          </StackPanel>
+          <TextBox Classes="log" Text="{Binding LogText}" IsReadOnly="True"
+                   AcceptsReturn="True" TextWrapping="Wrap" FontSize="11"
+                   FontFamily="Consolas, Cascadia Mono, Courier New, monospace" />
+        </DockPanel>
+      </Border>
+    </Grid>
+  </DockPanel>
+</UserControl>

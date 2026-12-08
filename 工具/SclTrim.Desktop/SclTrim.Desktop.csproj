@@ -1,0 +1,49 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <Nullable>enable</Nullable>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <RootNamespace>SclTrim.Desktop</RootNamespace>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <GenerateRuntimeConfigurationFiles>true</GenerateRuntimeConfigurationFiles>
+    <!-- 框架依赖启动时按补丁滚动到本机已装的 10.0.x，避免卡死在 10.0.0 -->
+    <RollForward>LatestMinor</RollForward>
+    <!-- 固定 x64 宿主，避免落到「仅有 x86 运行时 / 找不到 DOTNET_ROOT」而弹出安装框 -->
+    <PlatformTarget>x64</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <!-- VS F5 不要走原生 apphost.exe（常因找不到运行时弹安装框），改由 dotnet 加载 dll -->
+    <UseAppHost Condition="'$(Configuration)'=='Debug'">false</UseAppHost>
+    <DebugType>portable</DebugType>
+    <DebugSymbols>true</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" GeneratePathProperty="true" />
+    <PackageReference Include="Avalonia.Desktop" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3">
+      <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
+      <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="启动SCL工具.bat" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SclTrim.Abstractions" Version="1.0.0" />
+    <PackageReference Include="SclTrim.Core" Version="1.0.0" />
+    <PackageReference Include="Iec61850.Online.Abstractions" Version="1.0.0" />
+    <PackageReference Include="Iec61850.Online.Libiec61850" Version="1.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SclTrim.Ui\SclTrim.Ui.csproj" />
+  </ItemGroup>
+</Project>

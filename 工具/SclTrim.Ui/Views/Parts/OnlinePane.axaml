@@ -1,0 +1,34 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SclTrim.Ui.ViewModels"
+             x:Class="SclTrim.Ui.Views.Parts.OnlinePane"
+             x:DataType="vm:OnlineViewModel">
+  <StackPanel Margin="8" Spacing="10" MaxWidth="720" HorizontalAlignment="Left">
+    <TextBlock Text="真机 MMS（libiec61850）— 与打开的 SCL 文件无关" FontWeight="SemiBold" TextWrapping="Wrap" />
+    <Grid ColumnDefinitions="Auto,*,Auto,80,Auto" RowDefinitions="Auto,Auto,Auto,Auto">
+      <TextBlock Text="主机" VerticalAlignment="Center" />
+      <TextBox Grid.Column="1" Text="{Binding Host}" Margin="8,0" />
+      <TextBlock Grid.Column="2" Text="端口" VerticalAlignment="Center" Margin="8,0,0,0" />
+      <TextBox Grid.Column="3" Text="{Binding Port}" Margin="8,0" />
+      <StackPanel Grid.Column="4" Orientation="Horizontal" Spacing="8">
+        <Button Classes="accent" Content="连接" Command="{Binding ConnectCommand}" IsEnabled="{Binding !IsBusy}" />
+        <Button Classes="secondary" Content="断开" Command="{Binding DisconnectCommand}" />
+      </StackPanel>
+
+      <TextBlock Grid.Row="1" Text="对象" VerticalAlignment="Center" Margin="0,8,0,0" />
+      <TextBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="3" Text="{Binding ObjectReference}" Margin="8,8,8,0" />
+      <Button Grid.Row="1" Grid.Column="4" Content="读取" Command="{Binding ReadCommand}"
+              IsEnabled="{Binding IsConnected}" Margin="0,8,0,0" Padding="12,6" />
+
+      <TextBlock Grid.Row="2" Text="值" VerticalAlignment="Center" Margin="0,8,0,0" />
+      <TextBox Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="4" Text="{Binding ReadValue}" IsReadOnly="True" Margin="8,8,0,0" />
+
+      <TextBlock Grid.Row="3" Grid.ColumnSpan="5" Text="{Binding Status}" Opacity="0.75" Margin="0,8,0,0" />
+    </Grid>
+    <StackPanel Orientation="Horizontal" Spacing="8">
+      <Button Content="刷新 LD 目录" Command="{Binding RefreshDirectoryCommand}"
+              IsEnabled="{Binding IsConnected}" Padding="10,6" />
+    </StackPanel>
+    <ListBox ItemsSource="{Binding LogicalDevices}" Height="220" />
+  </StackPanel>
+</UserControl>

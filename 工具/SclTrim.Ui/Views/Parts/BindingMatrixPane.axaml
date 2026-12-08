@@ -1,0 +1,104 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SclTrim.Ui.ViewModels"
+             xmlns:svc="using:SclTrim.Abstractions.Services"
+             x:Class="SclTrim.Ui.Views.Parts.BindingMatrixPane"
+             x:DataType="vm:BindingMatrixViewModel"
+             Background="Transparent">
+
+  <DockPanel Margin="2">
+    <Border DockPanel.Dock="Top" Background="#F0FDFA" CornerRadius="6" Padding="10,8" Margin="0,0,0,8">
+      <Grid ColumnDefinitions="*,Auto">
+        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" Foreground="#0F766E" VerticalAlignment="Center" />
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+          <CheckBox Content="later-binding（不写 daName）" IsChecked="{Binding LaterBinding}"
+                    IsVisible="{Binding IsDataBinding}" VerticalAlignment="Center" />
+          <Button Content="刷新" Command="{Binding ReloadCommand}" Classes="secondary" />
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <Border DockPanel.Dock="Bottom" Classes="card" Padding="10" Margin="0,8,0,0" Height="140">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8" Margin="0,0,0,6">
+          <Border Width="4" Height="14" Background="#0F766E" CornerRadius="2" VerticalAlignment="Center" />
+          <TextBlock Text="已有 ExtRef（选中后可取消订阅）" FontWeight="SemiBold" />
+          <TextBlock Text="{Binding ResultText}" Foreground="#0F766E" FontSize="11" VerticalAlignment="Center"
+                     TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+        <ListBox ItemsSource="{Binding ExtRefs}" SelectedItem="{Binding SelectedExtRef, Mode=TwoWay}"
+                 Background="Transparent" BorderThickness="0" FontSize="12">
+          <ListBox.ItemTemplate>
+            <DataTemplate DataType="svc:SubscriptionExtRefInfo" x:DataType="svc:SubscriptionExtRefInfo">
+              <TextBlock Text="{Binding Display}" Margin="4,3" />
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </DockPanel>
+    </Border>
+
+    <Grid ColumnDefinitions="*,8,Auto,8,*">
+      <!-- 左：发布侧 -->
+      <Border Classes="card" Padding="10">
+        <Grid RowDefinitions="Auto,*,Auto,*">
+          <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,0,0,6">
+            <Border Width="4" Height="14" Background="#0F766E" CornerRadius="2" VerticalAlignment="Center" />
+            <TextBlock Text="发布控制块" FontWeight="SemiBold" />
+          </StackPanel>
+          <ListBox Grid.Row="1" ItemsSource="{Binding Controls}"
+                   SelectedItem="{Binding SelectedControl, Mode=TwoWay}"
+                   Background="Transparent" BorderThickness="0">
+            <ListBox.ItemTemplate>
+              <DataTemplate DataType="svc:SubscriptionControlInfo" x:DataType="svc:SubscriptionControlInfo">
+                <TextBlock Text="{Binding Display}" Margin="4,3" TextWrapping="Wrap" />
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+          <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="8" Margin="0,8,0,6"
+                      IsVisible="{Binding IsDataBinding}">
+            <Border Width="4" Height="14" Background="#0F766E" CornerRadius="2" VerticalAlignment="Center" />
+            <TextBlock Text="FCDA" FontWeight="SemiBold" />
+          </StackPanel>
+          <ListBox Grid.Row="3" ItemsSource="{Binding Fcdas}"
+                   SelectedItem="{Binding SelectedFcda, Mode=TwoWay}"
+                   IsVisible="{Binding IsDataBinding}"
+                   Background="Transparent" BorderThickness="0">
+            <ListBox.ItemTemplate>
+              <DataTemplate DataType="svc:SubscriptionFcdaInfo" x:DataType="svc:SubscriptionFcdaInfo">
+                <TextBlock Text="{Binding Display}" Margin="4,3" />
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </Grid>
+      </Border>
+
+      <StackPanel Grid.Column="2" VerticalAlignment="Center" Spacing="8">
+        <Button Content="订阅 →" Command="{Binding BindCommand}" Classes="accent" />
+        <Button Content="← 取消" Command="{Binding UnbindCommand}" Classes="secondary" />
+      </StackPanel>
+
+      <!-- 右：订阅侧 -->
+      <Border Grid.Column="4" Classes="card" Padding="10">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8" Margin="0,0,0,6">
+            <Border Width="4" Height="14" Background="#0F766E" CornerRadius="2" VerticalAlignment="Center" />
+            <TextBlock Text="订阅 LN" FontWeight="SemiBold" />
+          </StackPanel>
+          <ListBox ItemsSource="{Binding SubscriberLns}"
+                   SelectedItem="{Binding SelectedLn, Mode=TwoWay}"
+                   Background="Transparent" BorderThickness="0">
+            <ListBox.ItemTemplate>
+              <DataTemplate DataType="svc:SubscriptionLnInfo" x:DataType="svc:SubscriptionLnInfo">
+                <DockPanel Margin="4,3">
+                  <TextBlock DockPanel.Dock="Right" Text="{Binding ExtRefCount}" Foreground="#94A3B8"
+                             FontSize="11" Margin="8,0,0,0" />
+                  <TextBlock Text="{Binding Display}" TextTrimming="CharacterEllipsis" />
+                </DockPanel>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </DockPanel>
+      </Border>
+    </Grid>
+  </DockPanel>
+</UserControl>

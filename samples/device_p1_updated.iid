@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SCL xmlns="http://www.iec.ch/61850/2003/SCL" version="2007" revision="B">
+  <Header id="P1_IID" version="2" revision="0" toolID="ICT" nameStructure="IEDName" />
+  <Communication>
+    <SubNetwork name="ProcessBus" type="8-MMS">
+      <ConnectedAP iedName="P1" apName="AP1">
+        <Address>
+          <P type="IP">192.168.1.110</P>
+        </Address>
+        <GSE ldInst="PROT" cbName="gcbTrip">
+          <Address>
+            <P type="MAC-Address">01-0C-CD-01-00-11</P>
+            <P type="APPID">0011</P>
+          </Address>
+        </GSE>
+      </ConnectedAP>
+    </SubNetwork>
+  </Communication>
+  <IED name="P1" desc="Protection 1 Updated" type="REL" manufacturer="Demo" configVersion="2.0">
+    <AccessPoint name="AP1">
+      <Server>
+        <LDevice inst="PROT" desc="Protection LD">
+          <LN0 lnClass="LLN0" inst="" lnType="LLN0_P">
+            <DataSet name="dsTrip" desc="Trip">
+              <FCDA ldInst="PROT" lnClass="PDIF" lnInst="1" doName="Op" fc="ST" />
+            </DataSet>
+            <DataSet name="dsAlm" desc="Alarm">
+              <FCDA ldInst="PROT" lnClass="PDIF" lnInst="1" doName="Str" fc="ST" />
+            </DataSet>
+            <GSEControl name="gcbTrip" datSet="dsTrip" confRev="2" appID="P1_TRIP" type="GOOSE" />
+            <ReportControl name="rcbAlm" datSet="dsAlm" confRev="1" buffered="true" />
+          </LN0>
+          <LN lnClass="PDIF" inst="1" lnType="PDIF_P2" />
+        </LDevice>
+      </Server>
+    </AccessPoint>
+  </IED>
+  <DataTypeTemplates>
+    <LNodeType id="LLN0_P" lnClass="LLN0">
+      <DO name="Mod" type="ENC_Mod" />
+      <DO name="Beh" type="ENS_Beh" />
+    </LNodeType>
+    <LNodeType id="PDIF_P2" lnClass="PDIF">
+      <DO name="Op" type="ACT_Op" />
+      <DO name="Str" type="ACD_Str" />
+    </LNodeType>
+    <DOType id="ENC_Mod" cdc="ENC">
+      <DA name="stVal" bType="Enum" type="Mod" fc="ST" />
+    </DOType>
+    <DOType id="ENS_Beh" cdc="ENS">
+      <DA name="stVal" bType="Enum" type="Beh" fc="ST" />
+    </DOType>
+    <DOType id="ACT_Op" cdc="ACT">
+      <DA name="general" bType="BOOLEAN" fc="ST" />
+    </DOType>
+    <DOType id="ACD_Str" cdc="ACD">
+      <DA name="general" bType="BOOLEAN" fc="ST" />
+    </DOType>
+    <EnumType id="Mod">
+      <EnumVal ord="1">on</EnumVal>
+    </EnumType>
+    <EnumType id="Beh">
+      <EnumVal ord="1">on</EnumVal>
+    </EnumType>
+  </DataTypeTemplates>
+</SCL>

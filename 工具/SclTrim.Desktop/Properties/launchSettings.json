@@ -1,0 +1,14 @@
+{
+  "profiles": {
+    "SclTrim.Desktop": {
+      "commandName": "Executable",
+      "executablePath": "C:\\Program Files\\dotnet\\dotnet.exe",
+      "commandLineArgs": "exec SclTrim.Desktop.dll",
+      "workingDirectory": "..\\..\\Debug",
+      "environmentVariables": {
+        "DOTNET_ROOT": "C:\\Program Files\\dotnet",
+        "DOTNET_MULTILEVEL_LOOKUP": "0"
+      }
+    }
+  }
+}

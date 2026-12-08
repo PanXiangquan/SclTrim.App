@@ -1,0 +1,142 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SclTrim.Ui.ViewModels"
+             x:Class="SclTrim.Ui.Views.Parts.EngineeringPane"
+             x:DataType="vm:MainViewModel">
+  <TabControl Classes="subnav">
+    <!-- 裁剪：SCD/ICD/IID/CID -->
+    <TabItem Header="裁剪" IsVisible="{Binding Caps.CanTrim}">
+      <Grid ColumnDefinitions="240,*" Margin="8">
+        <StackPanel Spacing="8" Margin="0,0,12,0">
+          <TextBlock Text="从当前文件导出选定 IED（CID/ICD）" FontWeight="SemiBold" TextWrapping="Wrap" />
+          <CheckBox Content="Header 追加 History" IsChecked="{Binding AppendHistory}" />
+          <CheckBox Content="保留 GOOSE/SV 对端地址" IsChecked="{Binding IncludeGooseSvPartners}" />
+          <CheckBox Content="写入对端发布者片段" IsChecked="{Binding IncludePartnerIedSnippets}" />
+          <CheckBox Content="裁剪 DataTypeTemplates" IsChecked="{Binding PruneUnusedDataTypes}" />
+          <CheckBox Content="保留 Substation 绑定" IsChecked="{Binding IncludeSubstationBindings}" />
+          <CheckBox Content="强制工程操作（仅放行 XSD/RiseClipse）"
+                    IsChecked="{Binding ForceEngineeringDespiteSchema}" />
+          <TextBlock Text="{Binding InteropGateSummary}" TextWrapping="Wrap" FontSize="11" Foreground="#0F766E" />
+          <Button Classes="accent" Content="导出 CID/ICD…" Command="{Binding ExportTrimCommand}"
+                  IsEnabled="{Binding CanRunEngineering}" Margin="0,12,0,0"
+                  ToolTip.Tip="{Binding HintMergeCommand}" ToolTip.ShowOnDisabled="True" />
+        </StackPanel>
+        <DockPanel Grid.Column="1">
+          <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto,Auto" Margin="0,0,0,8">
+            <TextBox PlaceholderText="筛选 IED…" Text="{Binding FilterText}" />
+            <Button Grid.Column="1" Content="全选" Command="{Binding SelectAllCommand}" Margin="8,0,0,0" Padding="10,6" />
+            <Button Grid.Column="2" Content="全不选" Command="{Binding SelectNoneCommand}" Margin="8,0,0,0" Padding="10,6" />
+          </Grid>
+          <DataGrid ItemsSource="{Binding FilteredIeds}" AutoGenerateColumns="False" CanUserResizeColumns="True"
+                    GridLinesVisibility="Horizontal" HeadersVisibility="Column">
+            <DataGrid.Columns>
+              <DataGridCheckBoxColumn Header="选" Binding="{Binding IsSelected}" Width="48" />
+              <DataGridTextColumn Header="IED" Binding="{Binding Name}" Width="120" IsReadOnly="True" />
+              <DataGridTextColumn Header="描述" Binding="{Binding Desc}" Width="*" IsReadOnly="True" />
+              <DataGridTextColumn Header="厂家" Binding="{Binding Manufacturer}" Width="100" IsReadOnly="True" />
+              <DataGridTextColumn Header="类型" Binding="{Binding Type}" Width="90" IsReadOnly="True" />
+            </DataGrid.Columns>
+          </DataGrid>
+        </DockPanel>
+      </Grid>
+    </TabItem>
+
+    <!-- 合并：始终可用 -->
+    <TabItem Header="合并" IsVisible="{Binding Caps.CanMerge}">
+      <DockPanel Margin="8">
+        <StackPanel DockPanel.Dock="Top" Spacing="8">
+          <TextBlock Text="将 ICD / IID / CID 合并进 SCD（不依赖当前打开类型）" FontWeight="SemiBold" TextWrapping="Wrap" />
+          <Grid ColumnDefinitions="Auto,*,Auto">
+            <TextBlock Text="目标 SCD：" VerticalAlignment="Center" />
+            <TextBox Grid.Column="1" Text="{Binding MergeTargetPath}" Margin="8,0" />
+            <Button Grid.Column="2" Content="选择…" Command="{Binding PickMergeTargetCommand}" Padding="10,6" />
+          </Grid>
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <CheckBox Content="同名 IED 替换" IsChecked="{Binding ReplaceExistingIed}" />
+            <CheckBox Content="合并 Communication" IsChecked="{Binding MergeCommunication}" />
+            <CheckBox Content="合并 DataTypeTemplates" IsChecked="{Binding MergeDataTypes}" />
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Content="添加装置文件…" Command="{Binding AddMergeSourcesCommand}" Padding="10,6" />
+            <Button Content="清空列表" Command="{Binding ClearMergeSourcesCommand}" Padding="10,6" />
+            <Button Content="当前文件加入源" Command="{Binding AddCurrentAsMergeSourceCommand}"
+                    IsVisible="{Binding Caps.IsDeviceFile}" Padding="10,6" />
+            <CheckBox Content="强制工程操作（仅放行 XSD/RiseClipse）"
+                      IsChecked="{Binding ForceEngineeringDespiteSchema}" />
+            <Button Classes="accent" Content="执行合并…" Command="{Binding MergeCommand}"
+                    IsEnabled="{Binding CanRunEngineering}"
+                    ToolTip.Tip="{Binding HintMergeCommand}" ToolTip.ShowOnDisabled="True" />
+          </StackPanel>
+        </StackPanel>
+        <ListBox ItemsSource="{Binding MergeSources}" Margin="0,10,0,0" />
+      </DockPanel>
+    </TabItem>
+
+    <!-- 回写：仅 SCD -->
+    <TabItem Header="回写" IsVisible="{Binding Caps.CanUpdate}">
+      <StackPanel Margin="8" Spacing="10" MaxWidth="720" HorizontalAlignment="Left">
+        <TextBlock Text="用 IID/CID 更新当前 SCD 中的同名 IED" FontWeight="SemiBold" />
+        <TextBlock Text="{Binding SourcePath}" Opacity="0.7" TextWrapping="Wrap" />
+        <Grid ColumnDefinitions="Auto,*,Auto">
+          <TextBlock Text="源 IID/CID：" VerticalAlignment="Center" />
+          <TextBox Grid.Column="1" Text="{Binding UpdateSourcePath}" Margin="8,0" />
+          <Button Grid.Column="2" Content="选择…" Command="{Binding PickUpdateSourceCommand}" Padding="10,6" />
+        </Grid>
+        <CheckBox Content="强制工程操作（仅放行 XSD/RiseClipse）"
+                  IsChecked="{Binding ForceEngineeringDespiteSchema}" />
+        <Button Content="执行回写…" Command="{Binding UpdateCommand}" IsEnabled="{Binding CanRunEngineering}"
+                Padding="12,8" HorizontalAlignment="Left" FontWeight="SemiBold" />
+      </StackPanel>
+    </TabItem>
+
+    <!-- IED 编辑 -->
+    <TabItem Header="IED编辑" IsVisible="{Binding Caps.CanIedEdit}">
+      <StackPanel Margin="8" Spacing="12" MaxWidth="760" HorizontalAlignment="Left">
+        <TextBlock Text="重命名 IED（同步 Communication / LNode / ExtRef / ClientLN）" FontWeight="SemiBold" />
+        <Grid ColumnDefinitions="Auto,*,Auto,*">
+          <TextBlock Text="原名：" VerticalAlignment="Center" />
+          <TextBox Grid.Column="1" Text="{Binding RenameOldName}" Margin="8,0,16,0" />
+          <TextBlock Grid.Column="2" Text="新名：" VerticalAlignment="Center" />
+          <TextBox Grid.Column="3" Text="{Binding RenameNewName}" Margin="8,0,0,0" />
+        </Grid>
+        <Button Content="执行重命名…" Command="{Binding RenameIedCommand}" IsEnabled="{Binding !IsBusy}"
+                Padding="12,8" HorizontalAlignment="Left" />
+        <StackPanel IsVisible="{Binding Caps.CanRemoveIeds}" Spacing="8" Margin="0,12,0,0">
+          <TextBlock Text="删除：在「裁剪」页勾选 IED 后执行（可清理孤儿类型模板）" FontWeight="SemiBold" />
+          <Button Content="删除已勾选 IED…" Command="{Binding RemoveSelectedIedsCommand}" IsEnabled="{Binding !IsBusy}"
+                  Padding="12,8" HorizontalAlignment="Left" />
+        </StackPanel>
+      </StackPanel>
+    </TabItem>
+
+    <!-- 绑定：SCD/CID/IID -->
+    <TabItem Header="绑定" IsVisible="{Binding Caps.CanBind}">
+      <Grid ColumnDefinitions="320,*" Margin="8">
+        <StackPanel Spacing="8" Margin="0,0,12,0">
+          <TextBlock Text="GOOSE/SV 订阅写回" FontWeight="SemiBold" />
+          <TextBox PlaceholderText="订阅 IED" Text="{Binding BindSubscriberIed}" />
+          <TextBox PlaceholderText="订阅 LD" Text="{Binding BindSubscriberLd}" />
+          <TextBox PlaceholderText="发布 IED" Text="{Binding BindPublisherIed}" />
+          <TextBox PlaceholderText="发布 LD" Text="{Binding BindPublisherLd}" />
+          <TextBox PlaceholderText="控制块名" Text="{Binding BindControlName}" />
+          <TextBox PlaceholderText="服务 GOOSE/SV" Text="{Binding BindServiceType}" />
+          <Button Content="写入 ExtRef…" Command="{Binding BindSubscriptionCommand}" Padding="12,8" />
+          <Button Content="自动分配 MAC/APPID…" Command="{Binding AllocateAddressesCommand}" Padding="12,8" />
+          <Button Content="刷新可发布控制块" Command="{Binding RefreshPublishablesCommand}" Padding="12,8" />
+        </StackPanel>
+        <DataGrid Grid.Column="1" ItemsSource="{Binding Publishables}" AutoGenerateColumns="False" IsReadOnly="True"
+                  CanUserResizeColumns="True" GridLinesVisibility="Horizontal">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="IED" Binding="{Binding IedName}" Width="80" />
+            <DataGridTextColumn Header="LD" Binding="{Binding LdInst}" Width="70" />
+            <DataGridTextColumn Header="类型" Binding="{Binding ControlKind}" Width="70" />
+            <DataGridTextColumn Header="控制块" Binding="{Binding ControlName}" Width="120" />
+            <DataGridTextColumn Header="数据集" Binding="{Binding DatSet}" Width="100" />
+            <DataGridTextColumn Header="FCDA" Binding="{Binding FcdaCount}" Width="60" />
+            <DataGridTextColumn Header="地址" Binding="{Binding HasAddress}" Width="50" />
+          </DataGrid.Columns>
+        </DataGrid>
+      </Grid>
+    </TabItem>
+  </TabControl>
+</UserControl>

@@ -1,0 +1,29 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- 全解决方案统一 .NET 10；Avalonia 设计器 HostApp 仍是 NuGet 自带的 net8 工具，与此无关 -->
+    <TargetFramework>net10.0</TargetFramework>
+    <RollForward>LatestMinor</RollForward>
+    <AvaloniaVersion>12.1.4</AvaloniaVersion>
+    <AvaloniaDataGridVersion>12.1.2</AvaloniaDataGridVersion>
+  </PropertyGroup>
+
+  <!-- 统一输出到解决方案根 Debug/Release，避免 netX.Y 子目录（对齐 ProtocolTools） -->
+  <PropertyGroup>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Debug' AND '$(OutputPath)'==''">
+    <OutputPath>$(MSBuildThisFileDirectory)Debug\</OutputPath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release' AND '$(OutputPath)'==''">
+    <OutputPath>$(MSBuildThisFileDirectory)Release\</OutputPath>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(NUGET_PACKAGES)' != '' AND $([System.String]::Copy('$(NUGET_PACKAGES)').Contains('cursor-sandbox-cache'))">
+    <RestorePackagesPath>$(USERPROFILE)\.nuget\packages</RestorePackagesPath>
+    <NuGetPackageRoot>$(USERPROFILE)\.nuget\packages\</NuGetPackageRoot>
+  </PropertyGroup>
+</Project>

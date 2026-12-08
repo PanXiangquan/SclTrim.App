@@ -1,0 +1,63 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SclTrim.Ui.ViewModels"
+             xmlns:views="using:SclTrim.Ui.Views"
+             x:Class="SclTrim.Ui.Views.Parts.PrimaryPane"
+             x:DataType="vm:MainViewModel">
+  <TabControl Classes="subnav">
+    <TabItem Header="SSD" IsVisible="{Binding Caps.ShowSsdTab}">
+      <Grid ColumnDefinitions="280,*" Margin="8">
+        <StackPanel Spacing="8" Margin="0,0,12,0">
+          <TextBlock Text="SSD / SCD 一次结构" FontWeight="SemiBold" />
+          <Button Content="新建空 SSD…" Command="{Binding CreateSsdCommand}"
+                  IsVisible="{Binding Caps.CanCreateSsd}" Padding="10,6" />
+          <TextBox PlaceholderText="VoltageLevel 名" Text="{Binding SsdVlName}" />
+          <TextBox PlaceholderText="Bay 名" Text="{Binding SsdBayName}" />
+          <Button Content="添加 VL+Bay…" Command="{Binding AddSsdStructureCommand}" Padding="10,6" />
+          <Button Content="刷新布局" Command="{Binding RefreshSsdLayoutCommand}" Padding="10,6" />
+          <TextBlock Text="{Binding SsdLayoutSummary}" Opacity="0.7" TextWrapping="Wrap" />
+        </StackPanel>
+        <ScrollViewer Grid.Column="1" Background="#F7F9FB">
+          <ItemsControl ItemsSource="{Binding SsdBoxes}" Margin="8">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:SsdBoxViewModel">
+                <Border Margin="0,0,0,8" Padding="10" BorderBrush="#4A6FA5" BorderThickness="1"
+                        Background="#E8EEF7" CornerRadius="4" MinHeight="48">
+                  <StackPanel>
+                    <TextBlock Text="{Binding Label}" FontWeight="SemiBold" />
+                    <TextBlock Opacity="0.7" FontSize="12"
+                               Text="{Binding Kind, StringFormat='类型: {0}'}" />
+                    <TextBlock Opacity="0.55" FontSize="11">
+                      <TextBlock.Text>
+                        <MultiBinding StringFormat="{}({0:0},{1:0}) {2:0}×{3:0}">
+                          <Binding Path="X" />
+                          <Binding Path="Y" />
+                          <Binding Path="Width" />
+                          <Binding Path="Height" />
+                        </MultiBinding>
+                      </TextBlock.Text>
+                    </TextBlock>
+                  </StackPanel>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+      </Grid>
+    </TabItem>
+
+    <TabItem Header="SED" IsVisible="{Binding Caps.CanSedExport}">
+      <StackPanel Margin="8" Spacing="10" MaxWidth="560" HorizontalAlignment="Left">
+        <TextBlock Text="SED 工程交换（先在装置工程→裁剪勾选 IED）" FontWeight="SemiBold" TextWrapping="Wrap" />
+        <Button Content="导出 SED…" Command="{Binding ExportSedCommand}"
+                IsVisible="{Binding Caps.CanSedExport}" Padding="10,6" HorizontalAlignment="Left" />
+        <Button Content="导入 SED…" Command="{Binding ImportSedCommand}"
+                IsVisible="{Binding Caps.CanSedImport}" Padding="10,6" HorizontalAlignment="Left" />
+      </StackPanel>
+    </TabItem>
+
+    <TabItem Header="SLD 拖拽连线" IsVisible="{Binding Caps.CanSld}">
+      <views:SldCanvasView DataContext="{Binding Sld}" />
+    </TabItem>
+  </TabControl>
+</UserControl>
